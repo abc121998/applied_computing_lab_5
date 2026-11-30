@@ -1,0 +1,32 @@
+# Secrets — if one is ever committed, treat it as leaked and rotate it
+.env
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# R / RStudio / renv
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+renv/library/
+renv/staging/
+
+# Quarto / knitr build artifacts
+.quarto/
+*_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+#Pycharm
+.idea/
+
+#lab 4 specific
+raw_data/
+lab_README.md
