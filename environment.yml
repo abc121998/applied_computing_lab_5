@@ -1,4 +1,4 @@
-name: lab4
+name: lab5
 channels:
   - defaults
   - conda-forge
@@ -7,5 +7,9 @@ dependencies:
   - pandas=2.2
   - numpy=2.5
   - jupyter=1.1
+  - Biopython=1.88
+  - snakemake>=9
+  - pandas
+  - matplotlib
 
 
