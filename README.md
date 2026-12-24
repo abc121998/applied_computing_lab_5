@@ -25,8 +25,11 @@ mamba env create -f environment.yml
 ```
 mamba activate lab5
 ```
-5. Run SnakeMake Pipeline
+5. Run SnakeMake Pipeline (full run)
 ```
 snakemake --cores 1 --config samples_file=messy_samples cohort_file=cohort
 ```
-
+6. Run SnakeMake Pipeline (partial run)
+```
+snakemake --cores 1 --config samples_file=messy_samples_for_partial_run cohort_file=cohort
+```
