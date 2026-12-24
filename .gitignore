@@ -22,3 +22,5 @@ renv/staging/
 
 # OS files
 .DS_Store
+
+.snakemake

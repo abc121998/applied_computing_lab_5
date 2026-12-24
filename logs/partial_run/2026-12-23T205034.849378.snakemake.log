@@ -1,0 +1,67 @@
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-12-23 20:50:34
+  Workflow ID: f5cc6c52-d154-4535-a3db-dc20f9017769
+  Platform: Windows-11-10.0.26100-SP0
+  Host: LAPTOP-L0SIGSTU
+  User: AbbeyCotton
+  Snakemake version: 9.27.2
+  Python version: 3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]
+  Command: C:\Users\AbbeyCotton\miniforge3\envs\lab5\Scripts\snakemake --cores 1 --config samples_file=messy_samples_for_partial_run cohort_file=cohort
+  Snakefile: C:\Users\AbbeyCotton\applied_computing_lab_5\Snakefile
+  Base directory: C:\Users\AbbeyCotton\applied_computing_lab_5
+  Run directory: C:\Users\AbbeyCotton\applied_computing_lab_5
+  Working directory: C:\Users\AbbeyCotton\applied_computing_lab_5
+  Config file(s): []
+  Config MD5: a8035455ff2439f2d20d1079f42475b6
+
+Building DAG of jobs...
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                      count
+---------------------  -------
+clean_samples                1
+samples_by_sex_report        1
+all                          1
+total                        3
+
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Dec 23 20:50:35 2026]
+localrule clean_samples:
+    input: Raw_Data/messy_samples_for_partial_run.csv
+    output: Processed_Data/messy_samples_for_partial_run_cleaned.tsv
+    jobid: 1
+    reason: Missing output files: Processed_Data/messy_samples_for_partial_run_cleaned.tsv; Updated input files: Raw_Data/messy_samples_for_partial_run.csv
+    resources: tmpdir=C:\Users\ABBEYC~1\AppData\Local\Temp
+[Wed Dec 23 20:50:36 2026]
+Finished jobid: 1 (Rule: clean_samples)
+1 of 3 steps (33%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Dec 23 20:50:36 2026]
+localrule samples_by_sex_report:
+    input: Processed_Data/messy_samples_for_partial_run_cleaned.tsv
+    output: sample_glucose_levels_by_sex.html
+    jobid: 4
+    reason: Input files updated by another job: Processed_Data/messy_samples_for_partial_run_cleaned.tsv
+    resources: tmpdir=C:\Users\ABBEYC~1\AppData\Local\Temp
+[Wed Dec 23 20:50:37 2026]
+Finished jobid: 4 (Rule: samples_by_sex_report)
+2 of 3 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Dec 23 20:50:37 2026]
+localrule all:
+    input: Processed_Data/messy_samples_for_partial_run_cleaned.tsv, Processed_Data/gene_mutation_count_table.tsv, gene_mutations_by_sex.html, sample_glucose_levels_by_sex.html
+    jobid: 0
+    reason: Input files updated by another job: Processed_Data/messy_samples_for_partial_run_cleaned.tsv, sample_glucose_levels_by_sex.html
+    resources: tmpdir=C:\Users\ABBEYC~1\AppData\Local\Temp
+[Wed Dec 23 20:50:37 2026]
+Finished jobid: 0 (Rule: all)
+3 of 3 steps (100%) done
+Complete log(s): C:\Users\AbbeyCotton\applied_computing_lab_5\.snakemake\log\2026-12-23T205034.849378.snakemake.log
+Elapsed time: 0:00:03.132289
