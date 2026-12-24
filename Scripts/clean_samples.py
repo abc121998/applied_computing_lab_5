@@ -3,9 +3,15 @@ import numpy as np
 from Bio import SeqIO
 import re
 from calendar import month_abbr
+import argparse
 
+p = argparse.ArgumentParser()
+p.add_argument("--input", required=True)
+p.add_argument("--output", required=True)
 
-messy_samples = pd.read_csv('messy_samples.csv')
+a = p.parse_args()
+
+messy_samples = pd.read_csv(a.input)
 cleaned_samples = messy_samples.copy()
 cleaned_samples['sample_id'] = messy_samples['sample_id'].str.upper().str.replace('-','')
 cleaned_samples[['first_initial','last_name']] = messy_samples['patient_name'].str.upper().str.extract(r'(\w)\. (\w+)')
@@ -28,4 +34,4 @@ cleaned_samples['glucose_value_mg/dl'] = cleaned_samples.apply(lambda x: x['gluc
 cleaned_samples['Re-draw requested'] = messy_samples['notes'] == 're-draw requested'
 cleaned_samples = cleaned_samples[['sample_id','first_initial','last_name','sex','birthdate','enrollment_site','glucose_value_mg/dl','Re-draw requested']]
 
-cleaned_samples.to_csv('../regex_cleaned_samples.csv',index=False)
+cleaned_samples.to_csv(a.output,index=False,sep='\t')

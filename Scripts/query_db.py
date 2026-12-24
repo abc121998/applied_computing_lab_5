@@ -1,8 +1,14 @@
 import sqlite3
 import pandas as pd
+import argparse
 
+p = argparse.ArgumentParser()
+p.add_argument("--input", required=True)
+p.add_argument("--output", required=True)
 
-con = sqlite3.connect("raw_data/cohort.db")
+a = p.parse_args()
+
+con = sqlite3.connect(a.input)
 patients = pd.read_sql("SELECT * FROM patients", con)
 samples = pd.read_sql("SELECT * FROM samples", con)
 mutations = pd.read_sql("SELECT * FROM mutations", con)
@@ -26,4 +32,4 @@ gene_mutation_feature_df = patients_w_gene_mutation_counts[selected_cols]
 gene_mutation_feature_df[['sex','stage']] = gene_mutation_feature_df[['sex','stage']].fillna('unknown')
 gene_mutation_feature_df[gene_symbols] = patients_w_gene_mutation_counts[gene_symbols].fillna(0)
 
-gene_mutation_feature_df.to_csv('../Processed_Data/lab4_gene_mutation_count_table.tsv',index=False)
+gene_mutation_feature_df.to_csv(a.output,index=False,sep='\t')
